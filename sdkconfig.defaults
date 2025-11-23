@@ -1,0 +1,36 @@
+# Rust often needs a bit of an extra main task stack size compared to C (the default is 3K)
+# CONFIG_ESP_MAIN_TASK_STACK_SIZE=8000
+
+# Use this to set FreeRTOS kernel tick frequency to 1000 Hz (100 Hz by default).
+# This allows to use 1 ms granularity for thread sleeps (10 ms by default).
+#CONFIG_FREERTOS_HZ=1000
+
+# Workaround for https://github.com/espressif/esp-idf/issues/7631
+#CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=n
+#CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=n
+
+# Explicitly set Flash size to 4MB (Matches your DevKitM-1-N4)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Use DIO mode (Standard for ESP32 modules)
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+
+# Set Flash Frequency to 80MHz (Faster and standard for H2)
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# Increase main task stack size (Rust std lib needs a bit more breathing room)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8000
+
+# Increase ISR stack size (Helps prevent random crashes with I2C/Zigbee interrupts)
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+
+# Move the Partition Table to 0x10000 (64KB) to give the Bootloader room
+# This prevents the "gap" linker error.
+# CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# Use a custom partition table (defined in partitions.csv)
+# CONFIG_PARTITION_TABLE_CUSTOM=y
+# CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+CONFIG_PARTITION_TABLE_OFFSET=0x10000

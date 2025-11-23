@@ -1,0 +1,26 @@
+[build]
+target = "riscv32imac-esp-espidf"
+
+[target.riscv32imac-esp-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor"
+rustflags = [
+  "--cfg",
+  "espidf_time64",
+  # "-C",
+  # "link-arg=-Wl,--gc-sections",
+  # "-C",
+  # "link-arg=-Wl,--undefined=esp_app_desc",
+  # "-C",
+  # "link-arg=-Wl,--wrap=memcpy",
+]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+# target-applies-to-host = false
+
+[env]
+MCU = "esp32h2"
+# Note: this variable is not used by the pio builder (`cargo build --features pio`)
+ESP_IDF_VERSION = "v5.3.3"
+# ESP_IDF_PARTITION_TABLE = { value = "partitions.csv", relative = true }
